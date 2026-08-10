@@ -1,11 +1,16 @@
 package com.turkey.quick.rider.storage;
 
+import com.amazonaws.HttpMethod;
 import com.amazonaws.services.s3.AmazonS3;
+import com.amazonaws.services.s3.model.GeneratePresignedUrlRequest;
 import com.amazonaws.services.s3.model.ObjectMetadata;
 import com.amazonaws.services.s3.model.PutObjectRequest;
 import com.amazonaws.services.s3.model.S3Object;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
+import java.util.Date;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -50,6 +55,21 @@ public class S3RiderDeliveryProofStorage implements RiderDeliveryProofStorage {
 
     @Override
     public String resolvePath(String key) {
-        return amazonS3.getUrl(bucket, key).toString();
+        // 1. URL 만료 시간 설정 (현재 시간으로부터)
+        Date expiration = new Date();
+        long expTimeMillis = expiration.getTime();
+        expTimeMillis += 1000 * 10; // 10초 (밀리초 단위)
+        expiration.setTime(expTimeMillis);
+
+        // 2. 프리사인 URL 생성 요청서 작성
+        GeneratePresignedUrlRequest generatePresignedUrlRequest =
+                new GeneratePresignedUrlRequest(bucket, key)
+                        .withMethod(HttpMethod.GET) // 조회용
+                        .withExpiration(expiration);
+
+        // 3. AWS 서버 통신 없이 내부 대칭키 알고리즘으로 URL 생성
+        URL url = amazonS3.generatePresignedUrl(generatePresignedUrlRequest);
+
+        return url.toString();
     }
 }
