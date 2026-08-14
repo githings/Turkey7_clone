@@ -1,0 +1,3 @@
+# Redis EC2 호스트의 node_exporter(9100).
+- targets:
+    - "<REDACTED_IP>:9100"
