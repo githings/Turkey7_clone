@@ -14,7 +14,7 @@ Turkey는 물품을 빠르게 배송하려는 고객과 주변 라이더를 실�
 
 - 🔗 [배포 링크](https://<CLOUDFRONT_DOMAIN>/)
 
-- 📱 [모바일 앱 설치 링크](https://github.com/softeerbootcamp-8th/WEB-Team7-Turkey/actions/runs/32125405536/artifacts/9320159978) — 라이더의 실시간 위치 전송을 위해 앱 설치가 필요합니다.
+- 📱 [모바일 앱 설치 링크](https://github.com/softeerbootcamp-8th/WEB-Team7-Turkey/actions/runs/32343373793/artifacts/9397144382) — 라이더의 실시간 위치 전송을 위해 앱 설치가 필요합니다.
 
 - 📑 [API 문서 (Swagger)](https://<CLOUDFRONT_DOMAIN>/swagger-ui/index.html#/)
 
